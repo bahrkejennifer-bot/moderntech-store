@@ -6,6 +6,11 @@ import AffiliateFooter from "@/components/AffiliateFooter";
 /** Add new free downloads here; each card links to its own page. */
 const DOWNLOADS = [
   {
+    title: "Easy Video Calls for Grandma: Free Large-Print Sheet",
+    subtitle: "FaceTime, WhatsApp, and Zoom made easy, with fixes for when something goes wrong. Large print, 4 pages, easy to print.",
+    to: "/free-downloads/video-calls-grandma",
+  },
+  {
     title: "Kid's First Tablet Setup: Free Step-by-Step Handout",
     subtitle: "Bedtime schedule, Ask to Buy, and Contacts Only, step by step for iPad and Amazon Fire Kids tablets. Large print, 4 pages, easy to print.",
     to: "/free-downloads/kids-tablet-handout",

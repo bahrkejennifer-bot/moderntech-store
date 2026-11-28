@@ -22,6 +22,13 @@
       "when": 1795086143708,
       "tag": "0002_add_newsletter_consent_columns_to_pending_lead_confirmations",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795898681683,
+      "tag": "0003_add_subscribe_clicked_to_subscribers",
+      "breakpoints": true
     }
   ]
 }
