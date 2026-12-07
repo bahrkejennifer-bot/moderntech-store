@@ -8,7 +8,7 @@ export const smartSpeakersEpisodeProducts = [
     button: "View on Amazon",
   },
   {
-    name: "Google Speaker (Google Assistant)",
+    name: "Google Home Speaker (Google Assistant)",
     note: "The Google option from the episode. Great for parents who already use a Google or Android phone, for timers, reminders, and hands-free calls.",
     image: "/images/products/google-speaker.jpg",
     url: "https://www.amazon.com/dp/B0H6GS482L?tag=moderntech02-20",
@@ -18,7 +18,7 @@ export const smartSpeakersEpisodeProducts = [
     name: "Apple HomePod mini",
     note: "The Apple option from the episode. A natural fit for parents who use an iPhone, with Siri, music, and intercom between rooms.",
     image: "/images/products/apple-homepod-mini.jpg",
-    url: "https://www.apple.com/homepod-mini/",
+    url: "https://www.apple.com/shop/buy-homepod/homepod-mini",
     button: "See it at Apple",
   },
 ] as const;
