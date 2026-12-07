@@ -4,6 +4,7 @@ import VideoCallsGrandma from "./pages/VideoCallsGrandma";
 import SmartSpeakerSetupSheet from "./pages/SmartSpeakerSetupSheet";
 import HolidayScamIphoneParents from "./pages/HolidayScamIphoneParents";
 import ShopKidsFirstTablet from "./pages/ShopKidsFirstTablet";
+import ShopSmartSpeakers from "./pages/ShopSmartSpeakers";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -189,6 +190,7 @@ const App = () => (
           <Route path="/free-downloads/video-calls-grandma" element={<VideoCallsGrandma />} />
           <Route path="/free-downloads/holiday-scam-iphone-parents" element={<HolidayScamIphoneParents />} />
           <Route path="/shop/kids-first-tablet" element={<ShopKidsFirstTablet />} />
+          <Route path="/shop/smart-speakers-mom-and-dad" element={<ShopSmartSpeakers />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

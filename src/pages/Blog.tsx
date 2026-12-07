@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import SignalHeader from "@/components/SignalHeader";
 import AffiliateFooter from "@/components/AffiliateFooter";
+import SmartSpeakersEditSection from "@/components/SmartSpeakersEditSection";
 import SignalSignup from "@/components/home/SignalSignup";
 import SignalPdfDownload from "@/components/SignalPdfDownload";
 import { supabase } from "@/integrations/supabase/client";
@@ -191,6 +192,8 @@ const Blog = () => {
             Each week, a short, honest read on everyday tech worth knowing about: what's new, what's useful, and what to skip. Free to read here.
           </p>
         </header>
+
+        <SmartSpeakersEditSection />
 
         {latest && (
           <section aria-labelledby="latest-heading" className="print:hidden mt-16 border-t border-border pt-10">
