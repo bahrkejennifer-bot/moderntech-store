@@ -10,7 +10,7 @@ export const smartSpeakersEpisodeProducts = [
   {
     name: "Google Home Speaker (Google Assistant)",
     note: "The Google option from the episode. Great for parents who already use a Google or Android phone, for timers, reminders, and hands-free calls.",
-    image: "/images/products/google-speaker.jpg",
+    image: "/images/products/google-home-speaker.jpg",
     url: "https://www.amazon.com/dp/B0H6GS482L?tag=moderntech02-20",
     button: "View on Amazon",
   },
