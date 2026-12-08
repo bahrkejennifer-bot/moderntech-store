@@ -81,13 +81,14 @@ describe("storefront maintenance guards", () => {
     expect(read("src/components/ModernTechEditSignup.tsx")).toMatch(/Get our weekly Christmas Amazon finds\s*<\/h3>/);
   });
 
-  it("keeps the supplied live homepage holiday note and FAQ", () => {
+  it("keeps the December homepage holiday note free of expired event dates", () => {
     const index = read("src/pages/Index.tsx");
     const start = index.indexOf('id="selections"');
     const note = index.slice(start, index.indexOf("affiliateDisclosure", start));
-    expect(note).toContain("https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq");
-    expect(note).toContain("Black Friday is November 27. Cyber Monday is November 30.");
-    expect(note).toContain('>Amazon</a>.');
+    expect(note).toContain("Thoughtful holiday gifts for everyday life. View each pick on Amazon for current pricing and availability.");
+    expect(note).not.toContain("Black Friday is November 27");
+    expect(note).not.toContain("Cyber Monday is November 30");
+    expect(note).not.toContain("amazon-black-friday-faq");
     expect(note).not.toContain("amazon-black-friday-cyber-monday-deals-2026");
     expect(note).not.toContain("Official Amazon event details");
     for (const banned of [/best deal/i, /save \d/i, /% off/i, /discount/i, /limited/i, /only \d+ left/i, /expires/i, /countdown/i, /\$\d/]) {
