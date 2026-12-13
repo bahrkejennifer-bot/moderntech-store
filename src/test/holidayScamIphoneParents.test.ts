@@ -16,7 +16,7 @@ import FreeDownloads from "@/pages/FreeDownloads";
 
 const secret = "isolated-unit-test-signing-key-not-a-project-credential";
 const functionUrl = "https://example.com/functions/v1/get-holiday-scam-iphone-parents";
-const PDF_BYTE_LENGTH = 293608;
+const PDF_BYTE_LENGTH = 304070;
 const decodePdf = () => Uint8Array.from(atob(PDF_BASE64), (character) => character.charCodeAt(0));
 
 interface StoredSubscriber {
