@@ -6,6 +6,11 @@ import AffiliateFooter from "@/components/AffiliateFooter";
 /** Add new free downloads here; each card links to its own page. */
 const DOWNLOADS = [
   {
+    title: "Don't Unwrap a Scam: Free iPhone Safety Checklist for Mom and Dad",
+    subtitle: "The 15-minute phone checkup, the four holiday scams to watch for, and what to do if it already happened. Printable, 3 pages.",
+    to: "/free-downloads/holiday-scam-iphone-parents",
+  },
+  {
     title: "Easy Video Calls for Grandma: Free Large-Print Sheet",
     subtitle: "FaceTime, WhatsApp, and Zoom made easy, with fixes for when something goes wrong. Large print, 4 pages, easy to print.",
     to: "/free-downloads/video-calls-grandma",
