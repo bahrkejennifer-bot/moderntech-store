@@ -10,12 +10,14 @@ import {
   HANDOUT_FILENAME,
   issueToken,
 } from "../../supabase/functions/get-holiday-scam-iphone-parents/handout";
+import { PDF_BASE64 } from "../../supabase/functions/get-holiday-scam-iphone-parents/pdf-data";
 import HolidayScamIphoneParents from "@/pages/HolidayScamIphoneParents";
 import FreeDownloads from "@/pages/FreeDownloads";
 
 const secret = "isolated-unit-test-signing-key-not-a-project-credential";
 const functionUrl = "https://example.com/functions/v1/get-holiday-scam-iphone-parents";
-const pdfPath = "supabase/functions/get-holiday-scam-iphone-parents/Dont_Unwrap_a_Scam_iPhone_Checklist.pdf";
+const PDF_BYTE_LENGTH = 293608;
+const decodePdf = () => Uint8Array.from(atob(PDF_BASE64), (character) => character.charCodeAt(0));
 
 interface StoredSubscriber {
   email: string;
@@ -38,7 +40,7 @@ function harness(opts: {
   });
   const tokenUpsert = vi.fn(async () => ({ error: null }));
   const rpc = vi.fn();
-  const readPdf = vi.fn(async () => new Uint8Array(readFileSync(pdfPath)));
+  const readPdf = vi.fn(async () => decodePdf());
   const client = {
     from: vi.fn((table: string) => {
       if (table === "suppressed_emails") {
@@ -148,14 +150,23 @@ describe("holiday scam iPhone checklist signup", () => {
     expect(h.readPdf).not.toHaveBeenCalled();
   });
 
+  it("decodes the embedded PDF to the exact original bytes", () => {
+    const pdf = decodePdf();
+    expect(pdf).toHaveLength(PDF_BYTE_LENGTH);
+    expect(new TextDecoder().decode(pdf.slice(0, 5))).toBe("%PDF-");
+  });
+
   it("serves the bundled PDF with a one-hour signed token and expected filename", async () => {
     const h = harness();
     const { token, expiresAt } = await issueToken(secret);
     expect(Date.parse(expiresAt) - Date.now()).toBeLessThanOrEqual(3600 * 1000);
     const res = await h.handler(new Request(`${functionUrl}?token=${token}`));
     expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toBe("application/pdf");
     expect(res.headers.get("Content-Disposition")).toContain(HANDOUT_FILENAME);
-    expect(new Uint8Array(await res.arrayBuffer())).toEqual(new Uint8Array(readFileSync(pdfPath)));
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    expect(bytes).toHaveLength(PDF_BYTE_LENGTH);
+    expect(bytes).toEqual(decodePdf());
   });
 });
 
@@ -187,11 +198,14 @@ describe("holiday scam iPhone checklist page", () => {
     );
   });
 
-  it("bundles the private PDF for deployment without a storage dependency", () => {
+  it("embeds the private PDF without static files, filesystem reads, or storage", () => {
     const index = readFileSync("supabase/functions/get-holiday-scam-iphone-parents/index.ts", "utf8");
     const config = readFileSync("supabase/config.toml", "utf8");
-    expect(index).toContain("Deno.readFile");
+    expect(index).toContain('from "./pdf-data.ts"');
+    expect(index).toContain("atob(PDF_BASE64)");
+    expect(index).not.toContain("node:fs");
+    expect(index).not.toContain("Deno.readFile");
     expect(index).not.toContain("readHandoutFromStorage");
-    expect(config).toContain("static_files = [\"./functions/get-holiday-scam-iphone-parents/Dont_Unwrap_a_Scam_iPhone_Checklist.pdf\"]");
+    expect(config).not.toContain("get-holiday-scam-iphone-parents/Dont_Unwrap_a_Scam_iPhone_Checklist.pdf");
   });
 });

@@ -6,7 +6,6 @@ project_id = "hvjhtfyxecnuehndnyrd"
     static_files = ["./functions/get-kids-tablet-handout/kids-first-tablet-handout.pdf"]
   [functions.get-holiday-scam-iphone-parents]
     verify_jwt = false
-    static_files = ["./functions/get-holiday-scam-iphone-parents/Dont_Unwrap_a_Scam_iPhone_Checklist.pdf"]
   [functions.get-video-calls-grandma]
     verify_jwt = false
   [functions.approve-tech-spec]
