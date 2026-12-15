@@ -203,6 +203,15 @@ const Index = () => {
           </div>
         </section>
 
+        <section aria-labelledby="free-download-heading" className="border-t border-border px-5 py-8 md:px-10">
+          <div className="mx-auto max-w-2xl border border-border bg-secondary/50 px-5 py-4 text-center">
+            <p id="free-download-heading" className="text-sm leading-relaxed text-foreground/80">
+              New free download: Don't Unwrap a Scam, the iPhone safety checklist for Mom and Dad.{" "}
+              <Link to="/free-downloads/holiday-scam-iphone-parents" className="underline underline-offset-4 hover:text-foreground">Get the free checklist</Link>
+            </p>
+          </div>
+        </section>
+
         <section id="selections" className="scroll-mt-20 border-t border-border px-5 py-16 md:px-10 md:py-24" aria-labelledby="selections-heading">
           <div className="mx-auto max-w-6xl">
             <div className="launch-reveal mb-8 text-center"><p className={eyebrow}>01 · Holiday Gift Edit</p><h2 id="selections-heading" className="mt-3 text-4xl md:text-5xl" style={{ fontStyle: "italic", fontWeight: 400 }}>Thoughtful tech, useful beyond the holidays.</h2></div>

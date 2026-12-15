@@ -27,6 +27,7 @@ export const NewsletterPopup = () => {
     // Don't show popup on pages with their own CTAs
     const suppressedPaths = ["/", "/links", "/blueprint", "/free-guide", "/free-guide-tech-essentials", "/free-guide-tech-essentials/success"];
     if (isSignalRoute(location.pathname)) { setIsOpen(false); return; }
+    if (location.pathname === "/free-downloads" || location.pathname.startsWith("/free-downloads/")) { setIsOpen(false); return; }
     if (suppressedPaths.includes(location.pathname)) return;
 
     // Check if user has already dismissed or subscribed
@@ -110,10 +111,10 @@ export const NewsletterPopup = () => {
             <Sparkles className="w-8 h-8 text-vibrant-green" />
           </div>
           <DialogTitle className="text-2xl font-bold text-foreground">
-            Get Monthly Tech Picks!
+            Get Our Weekly Amazon Finds
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            Join 50,000+ readers getting the best tech deals and guides every month.
+            Get our weekly Christmas Amazon finds from The Edit.
           </DialogDescription>
         </DialogHeader>
 
