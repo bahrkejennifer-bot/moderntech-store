@@ -6,6 +6,11 @@ import AffiliateFooter from "@/components/AffiliateFooter";
 /** Add new free downloads here; each card links to its own page. */
 const DOWNLOADS = [
   {
+    title: "Smart Speaker Setup for Mom and Dad: Free Setup Sheet",
+    subtitle: "Echo, Google Home Speaker and HomePod mini 2, with family calls, reminders, privacy and RV Wi-Fi. 2 pages, easy to print.",
+    to: "/free-downloads/smart-speaker-setup-sheet",
+  },
+  {
     title: "Don't Unwrap a Scam: Free iPhone Safety Checklist for Mom and Dad",
     subtitle: "The 15-minute phone checkup, the four holiday scams to watch for, and what to do if it already happened. Printable, 3 pages.",
     to: "/free-downloads/holiday-scam-iphone-parents",

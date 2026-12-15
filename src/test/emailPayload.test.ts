@@ -38,7 +38,7 @@ describe("queued email content", () => {
       };
       visit(source);
     }
-    expect(producers).toHaveLength(13);
+    expect(producers).toHaveLength(14);
   });
 
   it.each(["request-lead-confirmation", "resend-lead-confirmation", "send-welcome-email"])("%s text keeps the actual confirmation or guide destination and passes queue validation", (name) => {

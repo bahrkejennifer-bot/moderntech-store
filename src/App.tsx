@@ -1,6 +1,7 @@
 import FreeDownloads from "./pages/FreeDownloads";
 import KidsTabletHandout from "./pages/KidsTabletHandout";
 import VideoCallsGrandma from "./pages/VideoCallsGrandma";
+import SmartSpeakerSetupSheet from "./pages/SmartSpeakerSetupSheet";
 import HolidayScamIphoneParents from "./pages/HolidayScamIphoneParents";
 import ShopKidsFirstTablet from "./pages/ShopKidsFirstTablet";
 import { Toaster } from "@/components/ui/toaster";
@@ -184,6 +185,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="/free-downloads" element={<FreeDownloads />} />
           <Route path="/free-downloads/kids-tablet-handout" element={<KidsTabletHandout />} />
+          <Route path="/free-downloads/smart-speaker-setup-sheet" element={<SmartSpeakerSetupSheet />} />
           <Route path="/free-downloads/video-calls-grandma" element={<VideoCallsGrandma />} />
           <Route path="/free-downloads/holiday-scam-iphone-parents" element={<HolidayScamIphoneParents />} />
           <Route path="/shop/kids-first-tablet" element={<ShopKidsFirstTablet />} />
