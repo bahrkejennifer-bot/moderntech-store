@@ -14,7 +14,7 @@ const ORG = {
   },
   sameAs: [
     "https://www.pinterest.com/moderntechstore",
-    "https://www.youtube.com/@moderntechllc",
+    "https://www.youtube.com/@ModernTech944",
     "https://www.instagram.com/moderntechllc",
   ],
 };

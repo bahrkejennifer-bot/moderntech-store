@@ -26,7 +26,7 @@ const ORG_NODE = {
   logo: { "@type": "ImageObject", url: LOGO },
   sameAs: [
     "https://www.pinterest.com/moderntechstore",
-    "https://www.youtube.com/@moderntechllc",
+    "https://www.youtube.com/@ModernTech944",
     "https://www.instagram.com/moderntechllc",
   ],
 };

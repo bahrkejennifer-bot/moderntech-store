@@ -138,7 +138,7 @@ const MediaHub = () => {
             <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-2">Latest Episodes</p>
             <h2 className="font-serif text-3xl md:text-4xl tracking-tight" style={{ fontStyle: "italic", fontWeight: 400 }}>Videos</h2>
           </div>
-          <a href="https://youtube.com/@ModernTechLLC" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground transition-colors">
+          <a href="https://www.youtube.com/@ModernTech944" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground transition-colors">
             <Youtube className="h-4 w-4" /> Subscribe
           </a>
         </div>
@@ -250,7 +250,7 @@ const MediaHub = () => {
           Join thousands of women leveling up with tech. New episodes every week across all platforms.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <a href="https://youtube.com/@ModernTechLLC" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-accent/10 transition-colors">
+          <a href="https://www.youtube.com/@ModernTech944" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-accent/10 transition-colors">
             <Youtube className="h-4 w-4" /> YouTube
           </a>
           <a href="#" className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-accent/10 transition-colors">

@@ -128,7 +128,7 @@ const EpisodeDetail = () => {
         <div className="relative aspect-video bg-card border border-border overflow-hidden group">
           <img src={resolveThumb(ep.thumbnail_url)} alt={ep.title} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-            <a href={ep.youtube_url || "https://youtube.com/@ModernTechLLC"} target="_blank" rel="noopener noreferrer" className="w-20 h-20 rounded-full bg-white/90 flex items-center justify-center hover:scale-110 transition-transform">
+            <a href={ep.youtube_url || "https://www.youtube.com/@ModernTech944"} target="_blank" rel="noopener noreferrer" className="w-20 h-20 rounded-full bg-white/90 flex items-center justify-center hover:scale-110 transition-transform">
               <Play className="h-8 w-8 text-foreground ml-1" fill="currentColor" />
             </a>
           </div>
@@ -140,7 +140,7 @@ const EpisodeDetail = () => {
             </div>
           )}
           <div className="absolute bottom-4 right-4">
-            <a href={ep.youtube_url || "https://youtube.com/@ModernTechLLC"} target="_blank" rel="noopener noreferrer" className="bg-red-600 text-white font-mono text-[9px] tracking-[0.15em] px-3 py-1.5 flex items-center gap-1.5 hover:bg-red-700 transition-colors">
+            <a href={ep.youtube_url || "https://www.youtube.com/@ModernTech944"} target="_blank" rel="noopener noreferrer" className="bg-red-600 text-white font-mono text-[9px] tracking-[0.15em] px-3 py-1.5 flex items-center gap-1.5 hover:bg-red-700 transition-colors">
               <Youtube className="h-3.5 w-3.5" /> Watch on YouTube
             </a>
           </div>
@@ -176,7 +176,7 @@ const EpisodeDetail = () => {
                   </a>
                 </>
               )}
-              <a href={ep.youtube_url || "https://youtube.com/@ModernTechLLC"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-accent/10 transition-colors">
+              <a href={ep.youtube_url || "https://www.youtube.com/@ModernTech944"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-accent/10 transition-colors">
                 <Youtube className="h-3.5 w-3.5" /> YouTube
               </a>
             </div>
@@ -256,7 +256,7 @@ const EpisodeDetail = () => {
           <a href="#" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-accent/10 transition-colors">
             <ExternalLink className="h-3.5 w-3.5" /> TikTok
           </a>
-          <a href="https://youtube.com/@ModernTechLLC" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-accent/10 transition-colors">
+          <a href="https://www.youtube.com/@ModernTech944" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-accent/10 transition-colors">
             <Youtube className="h-3.5 w-3.5" /> YouTube
           </a>
         </div>

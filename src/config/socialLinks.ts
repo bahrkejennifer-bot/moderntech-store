@@ -1,5 +1,5 @@
 export const socialLinks = {
-  facebook: "https://www.facebook.com/ModernTech",
+  facebook: "https://www.facebook.com/profile.php?id=61566322784269",
   youtube: "https://www.youtube.com/@moderntech944",
   instagram: "https://www.instagram.com/modtechworld",
   tiktok: "https://www.tiktok.com/@moderntech.store",

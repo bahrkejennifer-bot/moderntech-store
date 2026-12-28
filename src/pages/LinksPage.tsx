@@ -49,7 +49,7 @@ const LINKS = [
   {
     emoji: "📘",
     label: "Facebook — Modern Tech Community",
-    url: "https://www.facebook.com/ModernTech",
+    url: "https://www.facebook.com/profile.php?id=61566322784269",
   },
   {
     emoji: "🛒",

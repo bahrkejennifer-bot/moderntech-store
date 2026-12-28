@@ -47,7 +47,7 @@ describe("BlogPost JSON-LD — golden snapshots: dynamic podcast post", () => {
             },
             "sameAs": [
               "https://www.pinterest.com/moderntechstore",
-              "https://www.youtube.com/@moderntechllc",
+              "https://www.youtube.com/@ModernTech944",
               "https://www.instagram.com/moderntechllc"
             ]
           },
@@ -203,7 +203,7 @@ describe("BlogPost JSON-LD — golden snapshots: static template (smart-ring gui
             },
             "sameAs": [
               "https://www.pinterest.com/moderntechstore",
-              "https://www.youtube.com/@moderntechllc",
+              "https://www.youtube.com/@ModernTech944",
               "https://www.instagram.com/moderntechllc"
             ]
           },
@@ -317,7 +317,7 @@ describe("BlogPost JSON-LD — golden snapshots: dynamic template (no embedded F
             },
             "sameAs": [
               "https://www.pinterest.com/moderntechstore",
-              "https://www.youtube.com/@moderntechllc",
+              "https://www.youtube.com/@ModernTech944",
               "https://www.instagram.com/moderntechllc"
             ]
           },
@@ -438,7 +438,7 @@ describe("BlogPost JSON-LD — golden snapshots: Blog index page", () => {
             },
             "sameAs": [
               "https://www.pinterest.com/moderntechstore",
-              "https://www.youtube.com/@moderntechllc",
+              "https://www.youtube.com/@ModernTech944",
               "https://www.instagram.com/moderntechllc"
             ]
           },
