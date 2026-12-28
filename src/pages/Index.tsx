@@ -138,14 +138,14 @@ const Index = () => {
   return (
     <div className="vogue-theme min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Modern Tech | The Art of Modern Tech</title>
+        <title>Modern Tech</title>
         <meta name="description" content="Curated everyday tech and practical creator guides from Modern Tech LLC. Shop tech finds on Amazon and read The Edit, our weekly tech newsletter." />
-        <meta property="og:title" content="Modern Tech | The Art of Modern Tech" />
+        <meta property="og:title" content="Modern Tech" />
         <meta property="og:description" content="Curated everyday tech and practical creator guides from Modern Tech LLC." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://moderntech.store/" />
       </Helmet>
-      <StructuredData title="Modern Tech | The Art of Modern Tech" description="Curated everyday tech and practical creator guides from Modern Tech LLC." path="/" includeWebSite />
+      <StructuredData title="Modern Tech" description="Curated everyday tech and practical creator guides from Modern Tech LLC." path="/" includeWebSite />
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 sm:h-16 sm:flex-nowrap sm:py-0 px-4 sm:px-6 md:h-20 md:px-10">
           <Link to="/" className="shrink-0 text-lg text-foreground sm:text-xl md:text-2xl" style={{ ...serif, fontStyle: "italic" }}>Modern Tech</Link>
@@ -201,7 +201,7 @@ const Index = () => {
                 ? <img src="/holiday/holiday-hero.jpg" alt="Holiday editorial photo: a woman with Christmas gifts" className="h-auto max-h-[70vh] w-full object-cover object-[center_30%]" />
                 : <img src={heroImg} alt="Editorial lifestyle photo: a woman descending a spiral staircase carrying tulips" className="h-auto max-h-[70vh] w-full object-cover" />}</div>
             <div className="px-6 py-10 sm:px-12 md:px-16 md:py-0 lg:px-24">
-              <h1 id="hero-heading" className="text-5xl leading-[0.95] tracking-tight md:text-6xl lg:text-7xl" style={{ fontWeight: 400 }}><em>The Art of</em><br />Modern Tech</h1>
+              <h1 id="hero-heading" className="text-5xl leading-[0.95] tracking-tight md:text-6xl lg:text-7xl" style={{ fontWeight: 400 }}>Modern Tech</h1>
               <p className="mt-7 max-w-[420px] text-base leading-relaxed text-foreground/70 md:text-lg" style={{ ...serif, fontStyle: "italic" }}>A short, curated list of everyday tech, each with one clear benefit and one honest limitation.</p>
               <Button asChild size="lg" className="mt-8 min-h-12 rounded-none px-8 text-xs uppercase tracking-[0.2em]"><a href="#selections">Shop Tech Finds <ArrowDown aria-hidden="true" className="ml-2 h-4 w-4" /></a></Button>
               <p className="mt-8 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Tech Today. Trend Tomorrow.</p>
