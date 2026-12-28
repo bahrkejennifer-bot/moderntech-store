@@ -66,26 +66,33 @@ describe("storefront maintenance guards", () => {
     expect(blog).not.toMatch(/can.t be beat/);
   });
 
-  it("gates holiday images on the holiday switch and keeps the original hero as fallback", () => {
+  it("uses the New Year hero and hides December holiday media in this preview", () => {
     const index = read("src/pages/Index.tsx");
-    expect(index).toMatch(/isHolidayActive/);
+    expect(index).toContain("const newYearPreview = true;");
+    expect(index).toContain("const showHolidayFeatures = holiday && !newYearPreview;");
+    expect(index).toContain('src="/new-year/new-year-hero-2027.jpg"');
+    expect(index).toContain('alt="New Year editorial photo: a woman writing in a planner at a blush and ivory desk"');
+    expect(index).toContain("{showHolidayFeatures && (");
+    expect(index).toContain("className={showHolidayFeatures ?");
+    expect(index).toContain("{showHolidayFeatures && <div");
     expect(index).toMatch(/holiday-hero\.jpg/);
     expect(index).toMatch(/iphone-gift\.jpg/);
     expect(index).toMatch(/src=\{heroImg\}/);
   });
 
-  it("keeps the approved Christmas newsletter signup heading", () => {
-    for (const f of ["src/pages/Index.tsx", "src/pages/Blog.tsx"]) {
-      expect(read(f)).toMatch(/>Get our weekly Christmas Amazon finds</);
-    }
+  it("uses the New Year homepage signup heading and preserves the approved newsletter heading elsewhere", () => {
+    expect(read("src/pages/Index.tsx")).toMatch(/>Get our weekly Amazon finds</);
+    expect(read("src/pages/Blog.tsx")).toMatch(/>Get our weekly Christmas Amazon finds</);
     expect(read("src/components/ModernTechEditSignup.tsx")).toMatch(/Get our weekly Christmas Amazon finds\s*<\/h3>/);
   });
 
-  it("keeps the December homepage holiday note free of expired event dates", () => {
+  it("keeps the New Year homepage note free of expired event dates", () => {
     const index = read("src/pages/Index.tsx");
     const start = index.indexOf('id="selections"');
     const note = index.slice(start, index.indexOf("affiliateDisclosure", start));
-    expect(note).toContain("Thoughtful holiday gifts for everyday life. View each pick on Amazon for current pricing and availability.");
+    expect(index).toContain("01 · New Year Tech Edit");
+    expect(index).toContain("A fresh start with useful everyday tech.");
+    expect(note).toContain("Useful tech for a fresh start in the new year. View each pick on Amazon for current pricing and availability.");
     expect(note).not.toContain("Black Friday is November 27");
     expect(note).not.toContain("Cyber Monday is November 30");
     expect(note).not.toContain("amazon-black-friday-faq");

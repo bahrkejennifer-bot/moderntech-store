@@ -21,6 +21,9 @@ import christmasSong from "@/assets/silent-night-piano.mp3.asset.json";
 
 type Pick = { selection: Selection; product: CatalogProduct };
 
+// Draft-only New Year presentation. December media stays available for later restoration.
+const newYearPreview = true;
+
 // Store category dropdown: existing master category pages only.
 const shopCategories = [
   { to: "/smart-home-security", label: "Home & Safety" },
@@ -58,6 +61,7 @@ const affiliateDisclosure = "As an Amazon Associate, Modern Tech LLC earns from 
 const Index = () => {
   const [shopOpen, setShopOpen] = useState(false);
   const holiday = isHolidayActive();
+  const showHolidayFeatures = holiday && !newYearPreview;
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const toggleMusic = () => {
@@ -191,9 +195,11 @@ const Index = () => {
         </section>
         <section className="relative py-10 md:py-16" aria-labelledby="hero-heading">
           <div className="grid grid-cols-1 items-center md:grid-cols-2">
-            <div className="overflow-hidden">{holiday
-              ? <img src="/holiday/holiday-hero.jpg" alt="Holiday editorial photo: a woman with Christmas gifts" className="h-auto max-h-[70vh] w-full object-cover object-[center_30%]" />
-              : <img src={heroImg} alt="Editorial lifestyle photo: a woman descending a spiral staircase carrying tulips" className="h-auto max-h-[70vh] w-full object-cover" />}</div>
+            <div className="overflow-hidden">{newYearPreview
+              ? <img src="/new-year/new-year-hero-2027.jpg" alt="New Year editorial photo: a woman writing in a planner at a blush and ivory desk" className="h-auto max-h-[70vh] w-full object-cover" />
+              : holiday
+                ? <img src="/holiday/holiday-hero.jpg" alt="Holiday editorial photo: a woman with Christmas gifts" className="h-auto max-h-[70vh] w-full object-cover object-[center_30%]" />
+                : <img src={heroImg} alt="Editorial lifestyle photo: a woman descending a spiral staircase carrying tulips" className="h-auto max-h-[70vh] w-full object-cover" />}</div>
             <div className="px-6 py-10 sm:px-12 md:px-16 md:py-0 lg:px-24">
               <h1 id="hero-heading" className="text-5xl leading-[0.95] tracking-tight md:text-6xl lg:text-7xl" style={{ fontWeight: 400 }}><em>The Art of</em><br />Modern Tech</h1>
               <p className="mt-7 max-w-[420px] text-base leading-relaxed text-foreground/70 md:text-lg" style={{ ...serif, fontStyle: "italic" }}>A short, curated list of everyday tech, each with one clear benefit and one honest limitation.</p>
@@ -214,9 +220,9 @@ const Index = () => {
 
         <section id="selections" className="scroll-mt-20 border-t border-border px-5 py-16 md:px-10 md:py-24" aria-labelledby="selections-heading">
           <div className="mx-auto max-w-6xl">
-            <div className="launch-reveal mb-8 text-center"><p className={eyebrow}>01 · Holiday Gift Edit</p><h2 id="selections-heading" className="mt-3 text-4xl md:text-5xl" style={{ fontStyle: "italic", fontWeight: 400 }}>Thoughtful tech, useful beyond the holidays.</h2></div>
+            <div className="launch-reveal mb-8 text-center"><p className={eyebrow}>01 · New Year Tech Edit</p><h2 id="selections-heading" className="mt-3 text-4xl md:text-5xl" style={{ fontStyle: "italic", fontWeight: 400 }}>A fresh start with useful everyday tech.</h2></div>
             <div className="mx-auto mb-8 max-w-2xl border border-border bg-secondary/50 px-5 py-4 text-center">
-              <p className="text-sm leading-relaxed text-foreground/80">Thoughtful holiday gifts for everyday life. View each pick on Amazon for current pricing and availability.</p>
+              <p className="text-sm leading-relaxed text-foreground/80">Useful tech for a fresh start in the new year. View each pick on Amazon for current pricing and availability.</p>
             </div>
             <p className="mx-auto mb-10 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">{affiliateDisclosure}</p>
             {isLoading ? <p role="status" className="flex items-center justify-center gap-3 py-16"><Loader2 className="h-5 w-5 animate-spin" /> Loading selections…</p>
@@ -238,7 +244,7 @@ const Index = () => {
         {products.length > 0 && <section id="gift-picks" className="scroll-mt-20 border-t border-border bg-secondary/60 px-5 py-16 md:px-10 md:py-24" aria-labelledby="gift-heading">
           <div className="mx-auto max-w-6xl">
             <div className="launch-reveal mb-8 max-w-3xl"><p className={eyebrow}>02 · Gift Finder</p><h2 id="gift-heading" className="mt-3 text-4xl md:text-5xl" style={{ fontStyle: "italic", fontWeight: 400 }}>Easy to give. Useful every day.</h2>
-              {holiday && (
+              {showHolidayFeatures && (
                 <div className="mt-5">
                   <button
                     type="button"
@@ -262,8 +268,8 @@ const Index = () => {
                 </div>
               )}
             </div>
-            <div className={holiday ? "grid items-center gap-8 md:grid-cols-2" : ""}>
-              {holiday && <div className="overflow-hidden"><img src="/holiday/iphone-gift.jpg" alt="iPhone wrapped as a holiday gift" loading="lazy" className="h-auto w-full object-cover" /></div>}
+            <div className={showHolidayFeatures ? "grid items-center gap-8 md:grid-cols-2" : ""}>
+              {showHolidayFeatures && <div className="overflow-hidden"><img src="/holiday/iphone-gift.jpg" alt="iPhone wrapped as a holiday gift" loading="lazy" className="h-auto w-full object-cover" /></div>}
               <div>
                 <GiftFinder disclosure={affiliateDisclosure}
                   picks={products.map(({ selection, product }) => ({ slug: selection.slug, title: product.title, imageUrl: product.image_url, audience: selection.audience, benefit: selection.benefit, limitation: selection.limitation }))}
@@ -299,7 +305,7 @@ const Index = () => {
               {latestPost && <p className="mt-4 text-sm text-muted-foreground">Latest article: <Link to={`/the-edit/${latestPost.slug}`} className="text-foreground underline underline-offset-4">{latestPost.title}</Link></p>}
               <Button asChild size="lg" className="mt-6 min-h-12 rounded-none px-6 text-xs uppercase tracking-[0.2em]"><Link to="/the-edit">Read The Edit <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></Link></Button>
             </div>
-            <div><h3 className="mb-4 text-lg" style={{ fontStyle: "italic" }}>Get our weekly Christmas Amazon finds</h3><SignalSignup /></div>
+            <div><h3 className="mb-4 text-lg" style={{ fontStyle: "italic" }}>Get our weekly Amazon finds</h3><SignalSignup /></div>
           </div>
         </section>
       </main>
