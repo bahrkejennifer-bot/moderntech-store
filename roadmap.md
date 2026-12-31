@@ -60,3 +60,9 @@
 - [x] Move the original PDF outside public assets and add expiring, server-validated downloads with background email queuing.
 - [x] Verify with isolated mocks only, without sending emails, deployment or publishing.
 - [ ] Activate protected download service - BLOCKED: deployment is explicitly prohibited in this request.
+
+# New phone podcast sheet (preview only)
+- [x] Add the supplied page-one preview and new landing page using the existing holiday handout styles.
+- [x] Embed the unchanged PDF in its own protected function, preserving suppression and one-hour signed downloads without sending email.
+- [x] Add the first Podcast Downloads card and route; verify with isolated tests and preview checks only.
+- [ ] Activate the new download function - BLOCKED: deployment is explicitly prohibited.
